@@ -35,10 +35,11 @@
 		if (!triggerTranslate) return;
 
 		if (lang === "en") {
-			var combo = document.querySelector(".goog-te-combo");
-			if (combo) {
-				combo.value = "en";
-				combo.dispatchEvent(new Event("change"));
+			var wasTranslated = document.documentElement.classList.contains("translated-ltr") ||
+				document.documentElement.classList.contains("translated-rtl") ||
+				document.querySelector(".goog-te-combo");
+			if (wasTranslated) {
+				window.location.reload();
 			}
 			return;
 		}

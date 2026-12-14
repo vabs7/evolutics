@@ -1,3 +1,9 @@
+/* Prevent any wide section/slider layer from causing mobile horizontal overflow */
+html, body, .page-wrapper {
+	overflow-x: hidden;
+	max-width: 100%;
+}
+
 /* Evolutics Custom Layout Polish (Layered cleanly over theme CSS) */
 
 .main-header .header-top {
@@ -46,17 +52,34 @@
 		justify-content: flex-end;
 		flex: 1 1 auto;
 	}
+	.header-style-two .main-box .main-menu {
+		float: none;
+		flex: 1 1 auto;
+		display: flex;
+		justify-content: flex-end;
+	}
+	.header-style-two .main-box .main-menu .navigation {
+		display: flex;
+		align-items: center;
+		flex-wrap: nowrap;
+	}
 	.header-style-two .main-box .main-menu .navigation > li {
-		margin-right: 18px;
+		float: none;
+		margin-left: 0 !important;
+		margin-right: 20px !important;
+		padding: 0;
+	}
+	.header-style-two .main-box .main-menu .navigation > li:last-child {
+		margin-right: 0 !important;
 	}
 	.header-style-two .main-box .main-menu .navigation > li > a {
-		padding: 22px 0px;
+		padding: 24px 0px;
 		font-size: 14.5px;
 		white-space: nowrap;
 	}
 	.header-style-two .main-box .nav-outer .outer-box {
 		float: none;
-		margin: 0px 0px 0px 18px;
+		margin: 0px 0px 0px 20px;
 		flex: 0 0 auto;
 	}
 	.header-style-two .nav-outer .outer-box .quote-btn {
@@ -64,15 +87,31 @@
 		line-height: 34px;
 		white-space: nowrap;
 	}
+	.sticky-header .outer-container {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.sticky-header .main-menu .navigation {
+		display: flex;
+		align-items: center;
+		flex-wrap: nowrap;
+	}
 	.sticky-header .main-menu .navigation > li {
-		margin-left: 20px;
-		margin-right: 0;
+		float: none;
+		margin-left: 18px !important;
+		margin-right: 0 !important;
+		padding: 18px 0 12px !important;
+	}
+	.sticky-header .main-menu .navigation > li > a {
+		white-space: nowrap;
+		font-size: 14px;
 	}
 }
 
-@media only screen and (min-width: 992px) and (max-width: 1199px) {
+@media only screen and (min-width: 992px) and (max-width: 1240px) {
 	.header-style-two .main-box .main-menu .navigation > li {
-		margin-right: 12px;
+		margin-right: 12px !important;
 	}
 	.header-style-two .main-box .main-menu .navigation > li > a {
 		font-size: 13.5px;
@@ -82,11 +121,63 @@
 	}
 }
 
+@media only screen and (max-width: 991px) {
+	.header-style-two .main-box .logo-box {
+		float: none !important;
+		width: 100%;
+		text-align: center;
+		padding: 14px 0px 8px !important;
+	}
+	.header-style-two .main-box .logo-box .logo img {
+		max-height: 40px;
+	}
+	.header-style-two .main-box .nav-outer {
+		float: none !important;
+		width: 100% !important;
+		position: relative;
+		min-height: 52px;
+	}
+	.header-style-two .main-box .main-menu {
+		float: none !important;
+		width: 100% !important;
+	}
+	.header-style-two .main-box .main-menu .navbar-header {
+		float: none !important;
+		width: 100% !important;
+		display: block !important;
+		text-align: right;
+		padding: 6px 0px 10px !important;
+	}
+	.header-style-two .main-box .main-menu .navbar-header .navbar-toggle {
+		display: inline-block !important;
+		float: none !important;
+		background-color: #0c3c58 !important;
+		border: 1px solid #0c3c58 !important;
+		padding: 9px 10px !important;
+		border-radius: 3px !important;
+		margin: 0 !important;
+	}
+	.header-style-two .main-box .main-menu .navbar-header .navbar-toggle .icon-bar {
+		display: block;
+		width: 22px;
+		height: 2px;
+		background-color: #ffffff !important;
+	}
+	.header-style-two .main-box .nav-outer .outer-box {
+		position: absolute !important;
+		left: 0 !important;
+		top: 6px !important;
+		margin: 0 !important;
+		z-index: 20 !important;
+	}
+}
+
 @media only screen and (max-width: 767px) {
 	.header-style-two .header-top .top-left {
 		text-align: center;
 		width: 100%;
 		padding: 8px 0 4px;
+		display: block !important;
 	}
 	.header-style-two .header-top .top-left .links {
 		float: none;
@@ -97,6 +188,10 @@
 		display: inline-block;
 		margin: 2px 8px;
 		padding-right: 0;
+		font-size: 13px;
+	}
+	.header-style-two .header-top .top-left .links li a {
+		font-size: 13px;
 	}
 	.header-style-two .header-top .top-left .links li:after {
 		display: none;
@@ -104,20 +199,17 @@
 	.header-style-two .header-top .top-right {
 		width: 100%;
 		text-align: center;
-		padding: 2px 0 10px;
+		padding: 4px 0 10px;
 	}
 	.header-style-two .header-top .top-right > ul {
 		float: none;
 		display: inline-block;
 	}
-	.header-style-two .header-top .top-right > ul > li:not(.language) {
-		display: none;
-	}
-	.header-style-two .header-top .top-right > ul > li.language {
-		padding-left: 0 !important;
-		margin-right: 0 !important;
+	.header-style-two .header-top .top-right > ul > li {
 		float: none;
 		display: inline-block;
+		margin: 0 8px !important;
+		padding-left: 0 !important;
 	}
 	.header-style-two .header-top .top-right > ul > li:last-child::before {
 		display: none;
@@ -203,10 +295,24 @@
 	vertical-align: middle;
 }
 
-/* Hero Slider readability, clean arrows, and instant dark slate fallback */
+/* Hero Slider readability, clean arrows, and instant photo fallback */
 .main-slider {
-	background-color: #0c3c58;
+	background: linear-gradient(90deg, rgba(2, 14, 40, 0.85), rgba(12, 60, 88, 0.58)), url(../images/main-slider/slide-1.jpg) center center / cover no-repeat;
 	min-height: 460px;
+}
+
+/* About page quote box in Evolutics Navy + subtle Amber watermark */
+.company-section .image-column .inner-column .carousel-box {
+	background-color: #0c3c58 !important;
+	border-top: 4px solid #f4b414;
+}
+.testimonial-block-six .inner .quote-icon {
+	color: rgba(244, 180, 20, 0.16) !important;
+	z-index: 0;
+}
+.testimonial-block-six .inner .text {
+	position: relative;
+	z-index: 2;
 }
 .main-slider .rev-slidebg {
 	filter: brightness(0.88);
@@ -547,11 +653,43 @@
 	font-weight: 600;
 }
 
-/* Hide Google Translate top banner bar if activated */
+/* Hide Google Translate top banner bar & hover font highlight */
 .goog-te-banner-frame.skiptranslate,
 body > .skiptranslate {
 	display: none !important;
 }
+.goog-text-highlight {
+	background-color: transparent !important;
+	box-shadow: none !important;
+}
 body {
 	top: 0px !important;
+}
+
+/* Single flow caption block in hero slider to prevent multi-line/translation overlap */
+.main-slider .hero-flow-caption h2 {
+	margin: 0 0 16px 0 !important;
+	font-size: 46px;
+	line-height: 1.2em;
+	font-weight: 700;
+}
+.main-slider .hero-flow-caption .text {
+	margin: 0 0 24px 0 !important;
+	font-size: 17px;
+	line-height: 1.55em;
+}
+@media only screen and (max-width: 991px) {
+	.main-slider .hero-flow-caption h2 {
+		font-size: 34px !important;
+	}
+}
+@media only screen and (max-width: 767px) {
+	.main-slider .hero-flow-caption h2 {
+		font-size: 24px !important;
+		margin-bottom: 10px !important;
+	}
+	.main-slider .hero-flow-caption .text {
+		font-size: 13.5px !important;
+		margin-bottom: 14px !important;
+	}
 }
