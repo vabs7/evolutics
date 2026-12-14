@@ -1,0 +1,152 @@
+(function($) {
+	"use strict";
+
+	var langLabels = {
+		en: { code: "EN", name: "English" },
+		es: { code: "ES", name: "Spanish" },
+		de: { code: "DE", name: "German" }
+	};
+
+	function setLangUI(lang) {
+		var info = langLabels[lang] || langLabels.en;
+		var $btn = $("#langDropdownBtn");
+		if ($btn.length) {
+			$btn.html('<span class="lang-flag-badge">' + info.code + '</span> ' + info.name + ' &nbsp;<span class="fa fa-angle-down"></span>');
+		}
+		$(".language.dropdown .dropdown-menu li").removeClass("active");
+		$('.language.dropdown .dropdown-menu a[data-lang="' + lang + '"]').parent().addClass("active");
+	}
+
+	function setGoogleTranslateCookie(lang) {
+		var val = (lang === "en") ? "/en/en" : "/en/" + lang;
+		document.cookie = "googtrans=" + val + "; path=/";
+		if (location.hostname && location.hostname !== "localhost") {
+			document.cookie = "googtrans=" + val + "; domain=." + location.hostname + "; path=/";
+		}
+	}
+
+	function applyLanguage(lang, triggerTranslate) {
+		try {
+			localStorage.setItem("evolutics_lang", lang);
+		} catch (e) {}
+		setLangUI(lang);
+		setGoogleTranslateCookie(lang);
+
+		if (!triggerTranslate) return;
+
+		if (lang === "en") {
+			var combo = document.querySelector(".goog-te-combo");
+			if (combo) {
+				combo.value = "en";
+				combo.dispatchEvent(new Event("change"));
+			}
+			return;
+		}
+
+		var existingCombo = document.querySelector(".goog-te-combo");
+		if (existingCombo) {
+			existingCombo.value = lang;
+			existingCombo.dispatchEvent(new Event("change"));
+		} else if (!document.getElementById("google-translate-script")) {
+			window.googleTranslateElementInit = function() {
+				if (window.google && window.google.translate) {
+					new window.google.translate.TranslateElement({
+						pageLanguage: "en",
+						includedLanguages: "en,es,de",
+						autoDisplay: false
+					}, "google_translate_element");
+					setTimeout(function() {
+						var cb = document.querySelector(".goog-te-combo");
+						if (cb) {
+							cb.value = lang;
+							cb.dispatchEvent(new Event("change"));
+						}
+					}, 450);
+				}
+			};
+			var s = document.createElement("script");
+			s.id = "google-translate-script";
+			s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+			s.async = true;
+			document.body.appendChild(s);
+		}
+	}
+
+	$(document).ready(function() {
+		// Language switcher state & explicit click toggle
+		var savedLang = "en";
+		try {
+			savedLang = localStorage.getItem("evolutics_lang") || "en";
+		} catch (e) {}
+		if (!langLabels[savedLang]) savedLang = "en";
+		setLangUI(savedLang);
+		if (savedLang !== "en") {
+			applyLanguage(savedLang, true);
+		}
+
+		$("#langDropdownBtn").on("click", function(e) {
+			e.preventDefault();
+			e.stopPropagation();
+			var $dd = $(this).closest(".language.dropdown");
+			var isOpen = $dd.hasClass("open");
+			$dd.toggleClass("open", !isOpen);
+			$(this).attr("aria-expanded", String(!isOpen));
+		});
+
+		$(document).on("click", function(e) {
+			if (!$(e.target).closest(".language.dropdown").length) {
+				$(".language.dropdown").removeClass("open");
+				$("#langDropdownBtn").attr("aria-expanded", "false");
+			}
+		});
+
+		$(".language.dropdown .dropdown-menu a[data-lang]").on("click", function(e) {
+			e.preventDefault();
+			e.stopPropagation();
+			var lang = $(this).attr("data-lang");
+			$(".language.dropdown").removeClass("open");
+			$("#langDropdownBtn").attr("aria-expanded", "false");
+			applyLanguage(lang, true);
+		});
+
+		// About Us: Vision / Mission / Values highlight card switcher
+		if ($(".evolutics-vmv-card").length) {
+			$(".evolutics-vmv-card").on("click", function(e) {
+				e.preventDefault();
+				var target = $(this).attr("data-vmv");
+				$(".evolutics-vmv-card").removeClass("active-card");
+				$(this).addClass("active-card");
+				$(this).find("a").blur();
+				$(".vmv-detail-panel").hide();
+				$("#vmv-" + target).fadeIn(220);
+			});
+		}
+
+		// Products Category filter
+		if ($("[data-product-filter]").length) {
+			function filterProducts(cat) {
+				$("[data-product-filter]").parent().removeClass("active");
+				$('[data-product-filter="' + cat + '"]').parent().addClass("active");
+				if (cat === "all") {
+					$(".product-cat-group").fadeIn(200);
+				} else {
+					$(".product-cat-group").hide();
+					$('.product-cat-group[data-category="' + cat + '"]').fadeIn(220);
+				}
+			}
+
+			$("[data-product-filter]").on("click", function(e) {
+				e.preventDefault();
+				var cat = $(this).attr("data-product-filter");
+				filterProducts(cat);
+			});
+
+			if (window.location.hash && window.location.hash.indexOf("#cat-") === 0) {
+				var hashCat = window.location.hash.replace("#cat-", "");
+				if ($('[data-product-filter="' + hashCat + '"]').length) {
+					filterProducts(hashCat);
+				}
+			}
+		}
+	});
+})(window.jQuery);

@@ -1,0 +1,275 @@
+/* Evolutics International Pvt. Ltd. - Brand Color Palette */
+/* Primary Navy-Teal: #0c3c58 | Deep Navy: #020e28 | Accent Amber-Gold: #f4b414 | Readable Gold on White: #c88300 */
+
+a,
+.theme_color,
+.social-icon-one li a:hover,
+.main-slider .know_more,
+.scroll-to-top:hover,
+.list-style-one li:before,
+.news-block .inner-box .title,
+.list-style-two li:hover .icon,
+.list-style-two li:hover a,
+.testimonial-block .inner-box .location,
+.testimonial-block .inner-box:hover .read,
+.testimonial-block .inner-box:hover .quote-icon,
+.news-block .inner-box .read-more:hover,
+.news-block .inner-box h2 a:hover,
+.projects-section .sec-title .view_all,
+.market-section .title-column .inner-column .view_all:hover,
+.main-header .nav-outer .outer-box .quote-btn:hover,
+.main-header .header-top .top-right > ul > li > a:hover,
+.main-header .header-top .top-left .links li .icon,
+.main-header .header-top .top-left .links li a:hover,
+.main-menu .navigation > li > ul > li:hover > a,
+.main-footer .footer-bottom .title-column .text .icon,
+.main-footer .footer-bottom .subscribe-form .form-group button,
+.career-section .content-column .inner-column .see_all:hover,
+.main-menu .navigation > li > ul > li > ul > li > a:hover,
+.main-menu .navigation > li > ul > li.dropdown:hover > a:after,
+.main-header .header-lower .search-box .form-group button,
+.market-section-two .view-all,
+.form-group .ui-button .ui-icon:before,
+.header-style-three .header-upper-two .info-box ul li span,
+.main-header .search-box-btn,
+.testimonial-block-three .inner-box .upper-box .icon,
+.news-block-two .inner-box .lower-content .title,
+.testimonial-block-two .inner-box .read,
+.news-block-two .inner-box .lower-content .read-more:hover,
+.market-block-four .inner-box .lower-content .icon-box,
+.market-section-four .more:hover,
+.choose-block .inner-box:hover .icon-box,
+.choose-block .inner-box:hover h3 a,
+.project-block-four .inner-box .lower-content h3 a:hover,
+.project-block-four .inner-box .lower-content .read-more:hover,
+.testimonial-block-five .inner-box .author-info .quote-icon,
+.project-block-two .inner-box .lower-box .title,
+.testimonial-section-two .content-column .inner-column .achived-list li a:hover,
+.testimonial-block-two .inner-box .designation,
+.market-block-three .inner-box .upper-box .icon-box,
+.testimonial-block-four .inner-box .author-info .location,
+.project-section-two .title-column .inner-column .projects:hover,
+.header-style-four .header-top .top-right > ul > li.language > a > .fa,
+.news-block-two .inner-box .lower-content h3 a:hover,
+.testimonial-block-five .inner-box .author-info .location,
+.highlights-section .services-column .inner-column .upper-box .icon,
+.project-section .filters .filter-tabs .filter.active,
+.page-breadcrumb li a:hover,
+.page-breadcrumb li,
+.page-breadcrumb li:after,
+.testimonial-block-seven .inner-box .designation,
+.project-section .filters .filter-tabs .filter:hover,
+.highlights-section .services-column .inner-column .services:hover,
+.testimonial-section-two .content-column .inner-column .bold-text,
+.testimonial-section-two .content-column .inner-column .achived-list li.icon,
+.main-menu .navigation > li .mega-menu-bar .column > ul > li > a:hover,
+.main-menu .navigation > li:hover > a,
+.main-menu .navigation > li.current > a,
+.achived-section .title-column .inner-column .title,
+.achived-section .title-column .achived-list li a:hover,
+.progress-levels .progress-box .inner .count-text,
+.team-block .inner-box:hover .lower-content h3 a,
+.progress-levels .progress-box .inner .percent,
+.achived-section .title-column .achived-list li.icon,
+.request-quote a:hover,
+.list-style-five li:before,
+.post-options .inner-box ul li a:hover,
+.blog-cat-two li a:hover::before,
+.blog-cat-two li.active a,
+.blog-cat-two li a:hover,
+.services-block-three .inner-box:hover h3 a,
+.services-block-three .inner-box:hover .read-more,
+.accordion-box .block .acc-btn.active .icon-outer .icon-plus,
+.project-page-section .outer-section .load-more,
+.sidebar .popular-posts .post-info:before,
+.blog-single .inner-box .lower-content .title,
+.blog-single .post-share-options .info-links li a,
+.blog-single .post-share-options .tags a,
+.blog-single .post-share-options .tags,
+.social-icon-three li a:hover,
+.sidebar .popular-posts .post a,
+.sidebar .popular-posts .post a:hover,
+.contact-form .submit-btn:hover,
+.contact-section .info-column .lower-box .lower-inner .designation,
+.contact-section .info-column .upper-box .list-style-three li .icon {
+	color: #0c3c58;
+}
+
+/* Amber-Gold highlights on dark backgrounds */
+.main-header .header-top .top-left .links li .icon,
+.main-header .header-top .top-left .links li a:hover,
+.main-header .header-top .top-right > ul > li > a:hover,
+.page-breadcrumb li,
+.page-breadcrumb li:after,
+.main-footer .links li a:hover,
+.social-icon-one li a:hover,
+.market-block-four .inner-box .lower-content .icon-box,
+.choose-block .inner-box:hover .icon-box,
+.highlights-section .services-column .inner-column .upper-box .icon,
+.main-slider .know_more:hover,
+.testimonial-block-three .inner-box .upper-box .icon {
+	color: #f4b414;
+}
+
+.main-menu .navigation > li:hover > a,
+.main-menu .navigation > li.current > a,
+.market-block-four .inner-box:hover .lower-content h3 a,
+.news-block-two .inner-box .lower-content h3 a:hover,
+.news-block-two .inner-box .lower-content .read-more:hover,
+.blog-cat-two li.active a,
+.blog-cat-two li a:hover,
+.blog-cat-two li a:hover::before,
+.services-block-three .inner-box:hover h3 a,
+.services-block-three .inner-box:hover .read-more {
+	color: #c88300;
+}
+
+/* Primary Buttons & Dark/Amber Fill Surfaces */
+.btn-style-one,
+.btn-style-three {
+	background-color: #f4b414;
+	border-color: #f4b414;
+	color: #020e28 !important;
+}
+
+.btn-style-one:hover,
+.btn-style-three:hover {
+	background-color: #0c3c58;
+	border-color: #0c3c58;
+	color: #ffffff !important;
+}
+
+.btn-style-two {
+	background-color: #0c3c58;
+	border-color: #0c3c58;
+	color: #ffffff !important;
+}
+
+.btn-style-two:hover {
+	background-color: #f4b414;
+	border-color: #f4b414;
+	color: #020e28 !important;
+}
+
+/* Background Accents (Dark Navy-Teal for white-text panels, Amber-Gold for thin bars/dots) */
+.scroll-to-top,
+.main-header .language .dropdown-menu > li > a:hover,
+.main-slider .tparrows.gyges:hover,
+.services-block .inner-box .overlay-box,
+.services-block-two .inner-box:hover,
+.market-block-four .inner-box:hover .lower-content,
+.market-block-two .inner-box .content-overlay,
+.hightlight-block .hightlight-inner:hover,
+.blog-cat li.active a,
+.blog-cat li a:hover,
+.sidebar-brochure .brochure:hover,
+.request-quote a,
+.sidebar .search-box.style-two .form-group button,
+.sidebar .popular-tags a:hover,
+.market-block-five .block-inner .block-overlay,
+.styled-pagination li a:hover,
+.styled-pagination li a.active,
+.project-block-five .inner-box .image .overlay-box .content,
+.market-section .market-block .inner-box:before {
+	background-color: #0c3c58;
+}
+
+.main-menu .navigation > li:before,
+.main-menu .navigation > li:after,
+.sec-title .separator:before,
+.sec-title .separator:after,
+.main-footer .footer-title h2:after,
+.main-footer .links li a:after,
+.main-header .nav-outer .outer-box .quote-btn:hover::after,
+.testimonial-section .owl-dots .owl-dot:hover,
+.testimonial-section .owl-dots .owl-dot.active,
+.testimonial-section-two .owl-dots .owl-dot:hover,
+.testimonial-section-two .owl-dots .owl-dot.active,
+.about-section .carousel-column .owl-dots .owl-dot:hover,
+.about-section .carousel-column .owl-dots .owl-dot.active,
+.testimonial-section-four .owl-dots .owl-dot:hover,
+.testimonial-section-four .owl-dots .owl-dot.active,
+.market-section-three .owl-dots .owl-dot:hover,
+.market-section-three .owl-dots .owl-dot.active,
+.market-single .inner-box .lower-content h2:after,
+.project-section .filters .filter-tabs .filter:after,
+.accordion-box.style-two .block.active-block::before,
+.accordion-box .block .acc-content:before,
+.blog-cat-two li:hover::after {
+	background-color: #f4b414;
+}
+
+.request-quote a:hover {
+	background-color: #f4b414;
+	border-color: #f4b414;
+	color: #020e28 !important;
+}
+
+/* Border Colors */
+.scroll-to-top,
+.main-header .language .dropdown-menu,
+.main-menu .navigation > li > ul,
+.main-menu .navigation > li > ul > li:hover,
+.main-menu .navigation > li > ul > li > ul,
+.main-menu .navigation > li > ul > li > ul > li:hover,
+.main-header .search-box-outer .dropdown-menu,
+.main-header .search-panel input:focus,
+.main-header .search-panel select:focus,
+.contact-form .form-group input:focus,
+.contact-form .form-group select:focus,
+.contact-form .form-group textarea:focus,
+.quote-form .form-group input:focus,
+.quote-form .form-group select:focus,
+.quote-form .form-group textarea:focus,
+.accordion-box .block .acc-btn.active .icon-outer .icon-plus,
+.market-block-four .inner-box:hover .lower-content {
+	border-color: #f4b414;
+}
+
+.market-block-four .inner-box:hover .lower-content .icon-box,
+.market-block-four .inner-box:hover .lower-content h3 a,
+.market-block-four .inner-box:hover .lower-content .text,
+.market-block-four .inner-box:hover .lower-content .link-box {
+	color: #ffffff;
+}
+
+.market-block-four .inner-box:hover .lower-content .icon-box {
+	color: #f4b414;
+}
+
+/* Overlays */
+.informations-section:before,
+.call-to-action-section:before {
+	background-color: rgba(12, 60, 88, 0.94);
+}
+
+.project-block-three .inner-box .image .overlay-content-box,
+.project-block-two .inner-box .overlay-content:before {
+	background-color: rgba(12, 60, 88, 0.92);
+}
+
+.market-block-two .inner-box .content-overlay .overlay-inner .icon-box,
+.informations-section .info-block .inner-box .icon-box {
+	color: #f4b414;
+}
+
+@media only screen and (max-width: 767px) {
+	.main-menu .navbar-header .navbar-toggle {
+		border-color: #0c3c58;
+		background-color: #0c3c58;
+	}
+	.main-menu .navbar-collapse > .navigation,
+	.main-menu .navbar-collapse > .navigation > li > ul,
+	.main-menu .navbar-collapse > .navigation > li > ul > li > ul,
+	.main-menu .navbar-collapse > .navigation > li > a,
+	.main-menu .navbar-collapse > .navigation > li > ul > li > a,
+	.main-menu .navbar-collapse > .navigation > li > ul > li > ul > li > a {
+		background-color: #0c3c58;
+	}
+	.main-menu .navbar-collapse > .navigation > li:hover > a,
+	.main-menu .navbar-collapse > .navigation > li.current > a,
+	.main-menu .navbar-collapse > .navigation > li > ul > li:hover > a {
+		background-color: #f4b414;
+		color: #020e28 !important;
+	}
+}
