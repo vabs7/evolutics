@@ -89,17 +89,14 @@
                             <div class="navbar-collapse collapse clearfix">
                                 <ul class="navigation clearfix">
                                     <li><a href="index.html">Home</a></li>
-                                    <li><a href="about.html">About Us</a></li>
-                                    <li class="current dropdown"><a href="products.html">Products</a>
+                                    <li class="dropdown"><a href="about.html">About Us</a>
                                         <ul>
-                                            <li><a href="products.html#cat-coatings">Coatings, Paints, Adhesives &amp; Sealants</a></li>
-                                            <li><a href="products.html#cat-resins">Resins, Polymers &amp; Industrial</a></li>
-                                            <li><a href="products.html#cat-water">Water Treatment Chemicals</a></li>
-                                            <li><a href="products.html#cat-paper">Paper &amp; Textile Chemicals</a></li>
-                                            <li><a href="products.html#cat-pharma">Personal Care &amp; Pharmaceuticals</a></li>
-                                            <li><a href="products.html#cat-custom">Custom Synthesis &amp; Contract Mfg</a></li>
+                                            <li><a href="about.html#business-model">Our Business Model</a></li>
+                                            <li><a href="about.html#usps">Our USPs</a></li>
+                                            <li><a href="about.html#sustainability">Sustainability &amp; Compliance</a></li>
                                         </ul>
                                     </li>
+                                    <li class="current"><a href="products.html">Products</a></li>
                                     <li><a href="industries.html">Industries</a></li>
                                     <li class="dropdown"><a href="blog.html">Blogs</a>
                                         <ul>
@@ -154,17 +151,14 @@
                             <div class="navbar-collapse collapse clearfix">
                                 <ul class="navigation clearfix">
                                     <li><a href="index.html">Home</a></li>
-                                    <li><a href="about.html">About Us</a></li>
-                                    <li class="current dropdown"><a href="products.html">Products</a>
+                                    <li class="dropdown"><a href="about.html">About Us</a>
                                         <ul>
-                                            <li><a href="products.html#cat-coatings">Coatings, Paints, Adhesives &amp; Sealants</a></li>
-                                            <li><a href="products.html#cat-resins">Resins, Polymers &amp; Industrial</a></li>
-                                            <li><a href="products.html#cat-water">Water Treatment Chemicals</a></li>
-                                            <li><a href="products.html#cat-paper">Paper &amp; Textile Chemicals</a></li>
-                                            <li><a href="products.html#cat-pharma">Personal Care &amp; Pharmaceuticals</a></li>
-                                            <li><a href="products.html#cat-custom">Custom Synthesis &amp; Contract Mfg</a></li>
+                                            <li><a href="about.html#business-model">Our Business Model</a></li>
+                                            <li><a href="about.html#usps">Our USPs</a></li>
+                                            <li><a href="about.html#sustainability">Sustainability &amp; Compliance</a></li>
                                         </ul>
                                     </li>
+                                    <li class="current"><a href="products.html">Products</a></li>
                                     <li><a href="industries.html">Industries</a></li>
                                     <li class="dropdown"><a href="blog.html">Blogs</a>
                                         <ul>
@@ -207,226 +201,68 @@
         </div>
     </section>
     <!--End Page Title-->
-    <!--Sidebar Page Container-->
-    <div class="sidebar-page-container">
+    <!--Product Catalog Section-->
+    <section class="evo-catalog-section">
         <div class="auto-container">
-            <div class="row clearfix">
+            <div class="evo-catalog-layout">
 
-                <!--Sidebar Side-->
-                <div class="sidebar-side col-lg-4 col-md-4 col-sm-12 col-xs-12">
-                    <aside class="sidebar market-sidebar">
-
-                        <div class="sidebar-title">
-                            <h2>Product Categories</h2>
+                <!--Left Category Sidebar-->
+                <aside class="evo-catalog-sidebar" aria-label="Product Categories">
+                    <div class="evo-sidebar-head">
+                        <div class="evo-sidebar-head-title">
+                            <span class="fa fa-filter" aria-hidden="true"></span>
+                            <span>Product Categories</span>
                         </div>
-                        <div class="sidebar-widget sidebar-blog-category">
-                            <ul class="blog-cat">
-                                <li class="active"><a href="#" data-product-filter="all">All Product Categories</a></li>
-                                <li><a href="#cat-coatings" data-product-filter="coatings">Coatings, Paints, Adhesives &amp; Sealants</a></li>
-                                <li><a href="#cat-resins" data-product-filter="resins">Resins, Polymers &amp; Industrial</a></li>
-                                <li><a href="#cat-water" data-product-filter="water">Water Treatment Chemicals</a></li>
-                                <li><a href="#cat-paper" data-product-filter="paper">Paper &amp; Textile Chemicals</a></li>
-                                <li><a href="#cat-pharma" data-product-filter="pharma">Personal Care &amp; Pharmaceuticals</a></li>
-                                <li><a href="#cat-custom" data-product-filter="custom">Custom Synthesis &amp; Contract Mfg</a></li>
-                            </ul>
-                        </div>
+                        <button type="button" class="evo-mobile-cat-toggle" id="evoMobileCatToggle" aria-expanded="true" aria-label="Toggle product categories">
+                            <span class="fa fa-chevron-up"></span>
+                        </button>
+                    </div>
+                    <div class="evo-sidebar-scroll" id="evoSidebarScroll">
+                        <div id="evoCategoryNav"></div>
+                    </div>
+                </aside>
 
-                        <div class="sidebar-widget sidebar-blog-category" style="background:#f7f9fb; padding:24px; border:1px solid #e6e6e6; margin-bottom:30px;">
-                            <div class="sidebar-title">
-                                <h2>Supply &amp; Packaging</h2>
+                <!--Right Catalog Content-->
+                <div class="evo-catalog-main">
+
+                    <!--Top Toolbar-->
+                    <div class="evo-toolbar-card">
+                        <div class="evo-toolbar-status">
+                            Showing <strong id="evoShownCount" class="notranslate" translate="no">160</strong> of <strong id="evoTotalCount" class="notranslate" translate="no">160</strong> products<span id="evoContextLabel"></span>
+                        </div>
+                        <div class="evo-toolbar-actions">
+                            <div class="evo-expand-group" id="evoExpandCollapseGroup">
+                                <button type="button" class="evo-toolbar-btn" id="evoExpandAllBtn">Expand All</button>
+                                <span class="evo-toolbar-sep" aria-hidden="true"></span>
+                                <button type="button" class="evo-toolbar-btn" id="evoCollapseAllBtn">Collapse All</button>
                             </div>
-                            <ul class="evolutics-list" style="margin-bottom:0;">
-                                <li><strong>Quality Assurance:</strong> Batch-level testing</li>
-                                <li><strong>Export-Level Packaging:</strong> UN-approved drums, IBC totes, moisture-barrier bags and heat-treated pallets</li>
-                                <li><strong>One Contract, One Contact:</strong> Consolidate multiple chemical requirements under a single contract and payment term</li>
-                            </ul>
-                        </div>
-
-                        <div class="request-quote">
-                            <a href="request-quote.html">Request a Quote <span class="icon flaticon-arrow-pointing-to-right"></span></a>
-                        </div>
-
-                    </aside>
-                </div>
-
-                <!--Content Side-->
-                <div class="content-side col-lg-8 col-md-8 col-sm-12 col-xs-12">
-                    <div class="market-single">
-                        <div class="inner-box">
-                            <div class="lower-content" style="padding-top:0;">
-                                <h2>Chemical Portfolio &amp; Categories</h2>
-                                <div class="text" style="margin-bottom:28px;">
-                                    <p>Whether you need specialty formulations or bulk industrial raw materials, we eliminate supply chain complexity so you can focus on production. Select a product category on the left to inspect sub-categories and application specifications.</p>
-                                </div>
-
-                                <!-- Category 1 -->
-                                <div class="product-cat-group" id="cat-coatings" data-category="coatings">
-                                    <div class="row clearfix" style="margin-bottom:14px;">
-                                        <div class="col-md-4 col-sm-5 col-xs-12">
-                                            <img src="images/resource/sector-coatings.jpg" alt="Coatings, Paints, Adhesives & Sealants" style="width:100%; height:140px; object-fit:cover; border-radius:4px;">
-                                        </div>
-                                        <div class="col-md-8 col-sm-7 col-xs-12">
-                                            <h3>Coatings, Paints, Adhesives &amp; Sealants</h3>
-                                            <p style="margin:0; color:#555555;">Formulators rely on consistent resins, solvents, pigments and additives to achieve adhesion, weather resistance, gloss and curing speed.</p>
-                                        </div>
-                                    </div>
-                                    <div class="subcat-grid">
-                                        <div class="subcat-pill">
-                                            <h4>Resins &amp; Binders</h4>
-                                            <p>Consistent resin systems supporting adhesion, gloss retention, and surface durability.</p>
-                                        </div>
-                                        <div class="subcat-pill">
-                                            <h4>Industrial Solvents</h4>
-                                            <p>High-consistency solvents matched to coating and adhesive formulation specifications.</p>
-                                        </div>
-                                        <div class="subcat-pill">
-                                            <h4>Pigments &amp; Colorants</h4>
-                                            <p>Performance pigments vetted for batch-to-batch color consistency and weather resistance.</p>
-                                        </div>
-                                        <div class="subcat-pill">
-                                            <h4>Specialty Performance Additives</h4>
-                                            <p>Formulation additives controlling curing speed, rheology, and surface stability.</p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Category 2 -->
-                                <div class="product-cat-group" id="cat-resins" data-category="resins">
-                                    <div class="row clearfix" style="margin-bottom:14px;">
-                                        <div class="col-md-4 col-sm-5 col-xs-12">
-                                            <img src="images/resource/sector-polymers.jpg" alt="Resins, Polymers & Industrial Manufacturing" style="width:100%; height:140px; object-fit:cover; border-radius:4px;">
-                                        </div>
-                                        <div class="col-md-8 col-sm-7 col-xs-12">
-                                            <h3>Resins, Polymers &amp; Industrial Manufacturing</h3>
-                                            <p style="margin:0; color:#555555;">High-volume industrial operations require steady access to intermediate and specialty inputs that support mechanical strength, thermal stability and process efficiency.</p>
-                                        </div>
-                                    </div>
-                                    <div class="subcat-grid">
-                                        <div class="subcat-pill">
-                                            <h4>Polymer &amp; Resin Inputs</h4>
-                                            <p>Reliable feedstock inputs supporting mechanical strength and thermal stability.</p>
-                                        </div>
-                                        <div class="subcat-pill">
-                                            <h4>Industrial Chemical Intermediates</h4>
-                                            <p>Steady bulk and semi-bulk supply sourced from audited manufacturing networks.</p>
-                                        </div>
-                                        <div class="subcat-pill">
-                                            <h4>Specialty Process Inputs</h4>
-                                            <p>Tailored chemical grades aligned with plant process efficiency and volume needs.</p>
-                                        </div>
-                                        <div class="subcat-pill">
-                                            <h4>Bulk Industrial Raw Materials</h4>
-                                            <p>Consolidated multi-product procurement under single-point supply agreements.</p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Category 3 -->
-                                <div class="product-cat-group" id="cat-water" data-category="water">
-                                    <div class="row clearfix" style="margin-bottom:14px;">
-                                        <div class="col-md-4 col-sm-5 col-xs-12">
-                                            <img src="images/resource/sector-water.jpg" alt="Water Treatment Chemicals" style="width:100%; height:140px; object-fit:cover; border-radius:4px;">
-                                        </div>
-                                        <div class="col-md-8 col-sm-7 col-xs-12">
-                                            <h3>Water Treatment Chemicals</h3>
-                                            <p style="margin:0; color:#555555;">Municipal and industrial water systems depend on reliable treatment chemicals to maintain water quality, protect infrastructure and meet environmental discharge norms.</p>
-                                        </div>
-                                    </div>
-                                    <div class="subcat-grid">
-                                        <div class="subcat-pill">
-                                            <h4>Municipal Water Treatment Inputs</h4>
-                                            <p>Compliant treatment chemicals supporting clean municipal water quality standards.</p>
-                                        </div>
-                                        <div class="subcat-pill">
-                                            <h4>Industrial Effluent &amp; Process Treatment</h4>
-                                            <p>Reliable chemical grades engineered to protect industrial equipment and meet discharge norms.</p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Category 4 -->
-                                <div class="product-cat-group" id="cat-paper" data-category="paper">
-                                    <div class="row clearfix" style="margin-bottom:14px;">
-                                        <div class="col-md-4 col-sm-5 col-xs-12">
-                                            <img src="images/resource/sector-paper.jpg" alt="Paper & Textile Chemicals" style="width:100%; height:140px; object-fit:cover; border-radius:4px;">
-                                        </div>
-                                        <div class="col-md-8 col-sm-7 col-xs-12">
-                                            <h3>Paper &amp; Textile Chemicals</h3>
-                                            <p style="margin:0; color:#555555;">From sizing and bleaching agents to dyeing and finishing auxiliaries, chemical inputs influence texture, colour fastness, printability and resource efficiency.</p>
-                                        </div>
-                                    </div>
-                                    <div class="subcat-grid">
-                                        <div class="subcat-pill">
-                                            <h4>Sizing &amp; Bleaching Agents</h4>
-                                            <p>Process chemicals improving paper printability, surface strength, and textile preparation.</p>
-                                        </div>
-                                        <div class="subcat-pill">
-                                            <h4>Dyeing &amp; Finishing Auxiliaries</h4>
-                                            <p>Specialty auxiliaries supporting colour fastness, fabric texture, and resource efficiency.</p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Category 5 -->
-                                <div class="product-cat-group" id="cat-pharma" data-category="pharma">
-                                    <div class="row clearfix" style="margin-bottom:14px;">
-                                        <div class="col-md-4 col-sm-5 col-xs-12">
-                                            <img src="images/resource/sector-pharma.jpg" alt="Personal Care & Pharmaceuticals" style="width:100%; height:140px; object-fit:cover; border-radius:4px;">
-                                        </div>
-                                        <div class="col-md-8 col-sm-7 col-xs-12">
-                                            <h3>Personal Care &amp; Pharmaceuticals</h3>
-                                            <p style="margin:0; color:#555555;">Strict purity, regulatory alignment and batch-to-batch consistency supported by reliable supplier vetting, trace documentation and adherence to international benchmarks such as ISO and REACH.</p>
-                                        </div>
-                                    </div>
-                                    <div class="subcat-grid">
-                                        <div class="subcat-pill">
-                                            <h4>Personal Care Ingredients</h4>
-                                            <p>Vetted specialty ingredients meeting strict safety, purity, and traceability expectations.</p>
-                                        </div>
-                                        <div class="subcat-pill">
-                                            <h4>Pharmaceutical Raw Materials &amp; Intermediates</h4>
-                                            <p>Batch-consistent grades backed by regulatory documentation and ISO/REACH alignment.</p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Category 6 -->
-                                <div class="product-cat-group" id="cat-custom" data-category="custom">
-                                    <div class="row clearfix" style="margin-bottom:14px;">
-                                        <div class="col-md-4 col-sm-5 col-xs-12">
-                                            <img src="images/resource/sector-custom.jpg" alt="Custom Synthesis & Contract Manufacturing" style="width:100%; height:140px; object-fit:cover; border-radius:4px;">
-                                        </div>
-                                        <div class="col-md-8 col-sm-7 col-xs-12">
-                                            <h3>Custom Synthesis &amp; Contract Manufacturing</h3>
-                                            <p style="margin:0; color:#555555;">Facilitating custom synthesis and tailored production runs to meet exact client specifications, backed by Strategic Sourcing &amp; Export, Import &amp; Local Distribution, and Consolidation &amp; Logistics Management.</p>
-                                        </div>
-                                    </div>
-                                    <div class="subcat-grid">
-                                        <div class="subcat-pill">
-                                            <h4>Contract Manufacturing &amp; Custom Formulations</h4>
-                                            <p>Tailored production runs matching exact chemical grades, purity, and volume specifications.</p>
-                                        </div>
-                                        <div class="subcat-pill">
-                                            <h4>Chemical Imports &amp; Export-Ready Supply</h4>
-                                            <p>UN-approved drums, IBC totes, moisture-barrier bags, heat-treated pallets, and full export documentation.</p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div style="margin-top:30px; padding:26px; background:#0c3c58; color:#ffffff; border-radius:4px;">
-                                    <h3 style="color:#f4b414; font-size:20px; margin-bottom:8px;">Looking for any specific grade or custom formulation?</h3>
-                                    <p style="color:#e4ebf2; margin-bottom:16px;">Evaluate technical suitability, batch specifications, volume requirements, and export packaging directly with our procurement team.</p>
-                                    <a href="request-quote.html" class="theme-btn btn-style-one">Contact our technical team <span class="icon flaticon-arrow-pointing-to-right"></span></a>
-                                </div>
-
+                            <div class="evo-view-switch" role="group" aria-label="Catalog view mode">
+                                <button type="button" class="evo-view-btn is-active" id="evoViewSectionsBtn">
+                                    <span class="fa fa-th-large" aria-hidden="true"></span>
+                                    <span>Category Sections</span>
+                                </button>
+                                <button type="button" class="evo-view-btn" id="evoViewTableBtn">
+                                    <span class="fa fa-list" aria-hidden="true"></span>
+                                    <span>Master Table</span>
+                                </button>
                             </div>
                         </div>
                     </div>
+
+                    <!--Active Filter Chips-->
+                    <div class="evo-active-filters" id="evoActiveFilters"></div>
+
+                    <!--Category Cards / Master Table Container-->
+                    <div id="evoCatalogContent"></div>
+
+                    <!--Catalog Reference Note-->
+                    <div class="evo-catalog-note" id="evoCatalogNote"></div>
+
                 </div>
 
             </div>
         </div>
-    </div>
+    </section>
 
     <!--Quote Form Modal-->
     <div class="modal fade" id="schedule-box" tabindex="-1" role="dialog">
@@ -595,6 +431,8 @@
 <script src="js/appear.js"></script>
 <script src="js/script.js"></script>
 <script src="js/evolutics.js"></script>
+<script src="js/products-data.js"></script>
+<script src="js/products.js"></script>
 
 </body>
 </html>
