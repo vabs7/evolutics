@@ -11,9 +11,8 @@
         sidebarNav: document.getElementById("evoCategoryNav"),
         sidebarToggle: document.getElementById("evoMobileCatToggle"),
         sidebarBody: document.getElementById("evoSidebarScroll"),
-        shownCount: document.getElementById("evoShownCount"),
-        totalCount: document.getElementById("evoTotalCount"),
-        contextLabel: document.getElementById("evoContextLabel"),
+        searchInput: document.getElementById("evoProductSearch"),
+        searchClear: document.getElementById("evoSearchClear"),
         expandAllBtn: document.getElementById("evoExpandAllBtn"),
         collapseAllBtn: document.getElementById("evoCollapseAllBtn"),
         expandGroup: document.getElementById("evoExpandCollapseGroup"),
@@ -28,16 +27,13 @@
         return;
     }
 
-    var totalProducts = 0;
-    for (var i = 0; i < catalog.categories.length; i++) {
-        totalProducts += catalog.categories[i].count;
-    }
-
     var state = {
         categoryId: "all",
         subcategoryId: null,
+        searchQuery: "",
         viewMode: "sections",
-        expanded: {}
+        expanded: {},
+        searchExpanded: {}
     };
 
     function el(tag, className, text) {
@@ -81,37 +77,71 @@
     }
 
     function getFilteredCategories() {
-        if (state.categoryId === "all") {
-            return catalog.categories;
+        var baseCats = catalog.categories;
+        if (state.categoryId !== "all") {
+            var activeCat = findCategory(state.categoryId);
+            if (activeCat) {
+                if (!state.subcategoryId) {
+                    baseCats = [activeCat];
+                } else {
+                    var sub = findSubcategory(activeCat, state.subcategoryId);
+                    baseCats = sub ? [{
+                        id: activeCat.id,
+                        title: activeCat.title,
+                        description: activeCat.description,
+                        tags: activeCat.tags,
+                        subcategories: [sub]
+                    }] : [activeCat];
+                }
+            }
         }
-        var activeCat = findCategory(state.categoryId);
-        if (!activeCat) {
-            return catalog.categories;
-        }
-        if (!state.subcategoryId) {
-            return [activeCat];
-        }
-        var sub = findSubcategory(activeCat, state.subcategoryId);
-        if (!sub) {
-            return [activeCat];
-        }
-        return [{
-            id: activeCat.id,
-            code: activeCat.code,
-            title: activeCat.title,
-            description: activeCat.description,
-            tags: activeCat.tags,
-            count: sub.items.length,
-            subcategories: [sub]
-        }];
-    }
 
-    function countVisibleItems(cats) {
-        var sum = 0;
-        for (var i = 0; i < cats.length; i++) {
-            sum += cats[i].count;
+        var query = state.searchQuery.trim().toLowerCase();
+        if (!query) {
+            return baseCats;
         }
-        return sum;
+
+        var terms = query.split(/\s+/);
+        var filtered = [];
+        for (var i = 0; i < baseCats.length; i++) {
+            var cat = baseCats[i];
+            var matchedSubs = [];
+            for (var s = 0; s < cat.subcategories.length; s++) {
+                var subItem = cat.subcategories[s];
+                var matchedItems = [];
+                for (var k = 0; k < subItem.items.length; k++) {
+                    var p = subItem.items[k];
+                    var haystack = (p.name + " " + p.cas).toLowerCase();
+                    var allMatch = true;
+                    for (var t = 0; t < terms.length; t++) {
+                        if (haystack.indexOf(terms[t]) === -1) {
+                            allMatch = false;
+                            break;
+                        }
+                    }
+                    if (allMatch) {
+                        matchedItems.push(p);
+                    }
+                }
+                if (matchedItems.length > 0) {
+                    matchedSubs.push({
+                        id: subItem.id,
+                        title: subItem.title,
+                        items: matchedItems
+                    });
+                }
+            }
+            if (matchedSubs.length > 0) {
+                filtered.push({
+                    id: cat.id,
+                    title: cat.title,
+                    description: cat.description,
+                    tags: cat.tags,
+                    subcategories: matchedSubs
+                });
+            }
+        }
+        return filtered;
     }
 
     function copyText(text, btn) {
@@ -189,9 +219,6 @@
         var allBtn = el("button", "evo-cat-all-btn" + (state.categoryId === "all" ? " is-active" : ""));
         allBtn.type = "button";
         allBtn.appendChild(el("span", "evo-cat-all-label", "All Products"));
-        var allCount = el("span", "evo-cat-pill-count notranslate", String(totalProducts));
-        allCount.setAttribute("translate", "no");
-        allBtn.appendChild(allCount);
         allBtn.addEventListener("click", function () {
             state.categoryId = "all";
             state.subcategoryId = null;
@@ -212,15 +239,7 @@
                 var btn = el("button", "evo-sidebar-cat-btn");
                 btn.type = "button";
 
-                var codeSpan = el("span", "evo-sidebar-code notranslate", cat.code);
-                codeSpan.setAttribute("translate", "no");
-                btn.appendChild(codeSpan);
-
                 btn.appendChild(el("span", "evo-sidebar-title", cat.title));
-
-                var countSpan = el("span", "evo-sidebar-count notranslate", String(cat.count));
-                countSpan.setAttribute("translate", "no");
-                btn.appendChild(countSpan);
 
                 btn.addEventListener("click", function () {
                     state.categoryId = cat.id;
@@ -235,7 +254,7 @@
 
                     var allSubBtn = el("button", "evo-sidebar-sub-all" + (!state.subcategoryId ? " is-active" : ""));
                     allSubBtn.type = "button";
-                    allSubBtn.textContent = "All Sub-categories (" + cat.subcategories.length + ")";
+                    allSubBtn.textContent = "All Sub-categories";
                     allSubBtn.addEventListener("click", function () {
                         state.subcategoryId = null;
                         state.expanded[cat.id] = true;
@@ -270,20 +289,21 @@
         els.sidebarNav.appendChild(list);
     }
 
-    function renderToolbar(visibleCats, shownCount) {
+    function clearSearchInput() {
+        state.searchQuery = "";
+        state.searchExpanded = {};
+        if (els.searchInput) {
+            els.searchInput.value = "";
+        }
+    }
+
+    function renderToolbar() {
         var activeCat = state.categoryId !== "all" ? findCategory(state.categoryId) : null;
         var activeSub = activeCat ? findSubcategory(activeCat, state.subcategoryId) : null;
+        var trimmedSearch = state.searchQuery.trim();
 
-        els.shownCount.textContent = String(shownCount);
-        els.totalCount.textContent = String(totalProducts);
-
-        els.contextLabel.innerHTML = "";
-        if (activeSub) {
-            els.contextLabel.appendChild(document.createTextNode(" in "));
-            els.contextLabel.appendChild(el("strong", "evo-context-highlight", activeCat.title + " — " + activeSub.title));
-        } else if (activeCat) {
-            els.contextLabel.appendChild(document.createTextNode(" in "));
-            els.contextLabel.appendChild(el("strong", "evo-context-highlight", activeCat.title));
+        if (els.searchClear) {
+            els.searchClear.style.display = state.searchQuery.length > 0 ? "inline-flex" : "none";
         }
 
         els.viewSectionsBtn.classList.toggle("is-active", state.viewMode === "sections");
@@ -292,26 +312,28 @@
 
         // Active filter chips bar
         els.activeFilters.innerHTML = "";
-        if (!activeCat) {
+        if (!activeCat && !trimmedSearch) {
             els.activeFilters.style.display = "none";
         } else {
             els.activeFilters.style.display = "flex";
             els.activeFilters.appendChild(el("span", "evo-filter-label", "Active filters:"));
 
-            var catChip = el("span", "evo-filter-chip");
-            catChip.appendChild(document.createTextNode("Category: " + activeCat.title));
-            var catClose = el("button", "evo-chip-remove");
-            catClose.type = "button";
-            catClose.setAttribute("aria-label", "Remove category filter");
-            catClose.appendChild(el("span", "fa fa-times"));
-            catClose.addEventListener("click", function () {
-                state.categoryId = "all";
-                state.subcategoryId = null;
-                state.expanded = {};
-                render();
-            });
-            catChip.appendChild(catClose);
-            els.activeFilters.appendChild(catChip);
+            if (activeCat) {
+                var catChip = el("span", "evo-filter-chip");
+                catChip.appendChild(document.createTextNode("Category: " + activeCat.title));
+                var catClose = el("button", "evo-chip-remove");
+                catClose.type = "button";
+                catClose.setAttribute("aria-label", "Remove category filter");
+                catClose.appendChild(el("span", "fa fa-times"));
+                catClose.addEventListener("click", function () {
+                    state.categoryId = "all";
+                    state.subcategoryId = null;
+                    state.expanded = {};
+                    render();
+                });
+                catChip.appendChild(catClose);
+                els.activeFilters.appendChild(catChip);
+            }
 
             if (activeSub) {
                 var subChip = el("span", "evo-filter-chip");
@@ -328,12 +350,28 @@
                 els.activeFilters.appendChild(subChip);
             }
 
+            if (trimmedSearch) {
+                var searchChip = el("span", "evo-filter-chip");
+                searchChip.appendChild(document.createTextNode("Search: \"" + trimmedSearch + "\""));
+                var searchClose = el("button", "evo-chip-remove");
+                searchClose.type = "button";
+                searchClose.setAttribute("aria-label", "Clear search query");
+                searchClose.appendChild(el("span", "fa fa-times"));
+                searchClose.addEventListener("click", function () {
+                    clearSearchInput();
+                    render();
+                });
+                searchChip.appendChild(searchClose);
+                els.activeFilters.appendChild(searchChip);
+            }
+
             var clearAll = el("button", "evo-clear-filters", "Clear all");
             clearAll.type = "button";
             clearAll.addEventListener("click", function () {
                 state.categoryId = "all";
                 state.subcategoryId = null;
                 state.expanded = {};
+                clearSearchInput();
                 render();
             });
             els.activeFilters.appendChild(clearAll);
@@ -383,9 +421,7 @@
             if (showCatColumn) {
                 var tdCat = el("td", "evo-col-cat");
                 var catWrap = el("div", "evo-table-cat-wrap");
-                var badge = el("span", "evo-table-cat-badge notranslate", "CAT " + item.catCode);
-                badge.setAttribute("translate", "no");
-                catWrap.appendChild(badge);
+                catWrap.appendChild(el("span", "evo-table-cat-name", item.catTitle));
                 catWrap.appendChild(el("span", "evo-table-sub-label", item.subTitle));
                 tdCat.appendChild(catWrap);
                 tr.appendChild(tdCat);
@@ -400,12 +436,41 @@
         return wrap;
     }
 
-    function renderSections(visibleCats) {
+    function renderEmptyState() {
         els.catalogContent.innerHTML = "";
+        var box = el("div", "evo-empty-state");
+        var iconWrap = el("div", "evo-empty-icon");
+        iconWrap.appendChild(el("span", "fa fa-search"));
+        box.appendChild(iconWrap);
+        box.appendChild(el("h3", null, "No matching products found"));
+        var msg = state.searchQuery.trim()
+            ? "No chemicals or CAS numbers matched \"" + state.searchQuery.trim() + "\"."
+            : "No products match the selected filter.";
+        box.appendChild(el("p", null, msg));
+        var resetBtn = el("button", "evo-empty-reset", "Reset Search & Filters");
+        resetBtn.type = "button";
+        resetBtn.addEventListener("click", function () {
+            state.categoryId = "all";
+            state.subcategoryId = null;
+            state.expanded = {};
+            clearSearchInput();
+            render();
+        });
+        box.appendChild(resetBtn);
+        els.catalogContent.appendChild(box);
+    }
+
+    function renderSections(visibleCats) {
+        if (visibleCats.length === 0) {
+            renderEmptyState();
+            return;
+        }
+        els.catalogContent.innerHTML = "";
+        var hasSearch = state.searchQuery.trim().length > 0;
 
         for (var i = 0; i < visibleCats.length; i++) {
             (function (cat) {
-                var isExpanded = Boolean(state.expanded[cat.id]);
+                var isExpanded = hasSearch ? (state.searchExpanded[cat.id] !== false) : Boolean(state.expanded[cat.id]);
                 var card = el("article", "evo-cat-card" + (isExpanded ? " is-expanded" : ""));
                 card.id = cat.id;
 
@@ -420,12 +485,7 @@
                 var headerBody = el("div", "evo-cat-header-main");
 
                 var titleRow = el("div", "evo-cat-title-row");
-                var badge = el("span", "evo-cat-badge notranslate", "CAT " + cat.code);
-                badge.setAttribute("translate", "no");
-                titleRow.appendChild(badge);
                 titleRow.appendChild(el("h3", "evo-cat-title", cat.title));
-                var prodCount = el("span", "evo-cat-count", cat.count + (cat.count === 1 ? " Product" : " Products"));
-                titleRow.appendChild(prodCount);
                 headerBody.appendChild(titleRow);
 
                 headerBody.appendChild(el("p", "evo-cat-desc", cat.description));
@@ -440,7 +500,11 @@
 
                 headerBtn.appendChild(headerBody);
                 headerBtn.addEventListener("click", function () {
-                    state.expanded[cat.id] = !Boolean(state.expanded[cat.id]);
+                    if (hasSearch) {
+                        state.searchExpanded[cat.id] = !(state.searchExpanded[cat.id] !== false);
+                    } else {
+                        state.expanded[cat.id] = !Boolean(state.expanded[cat.id]);
+                    }
                     render();
                 });
                 card.appendChild(headerBtn);
@@ -456,7 +520,6 @@
                         subTitleWrap.appendChild(el("span", "evo-subcat-dot"));
                         subTitleWrap.appendChild(el("h4", "evo-subcat-title", sub.title));
                         subHeader.appendChild(subTitleWrap);
-                        subHeader.appendChild(el("span", "evo-subcat-count", sub.items.length + (sub.items.length === 1 ? " item" : " items")));
                         subBlock.appendChild(subHeader);
 
                         subBlock.appendChild(buildTable(sub.items, false));
@@ -471,6 +534,10 @@
     }
 
     function renderMasterTable(visibleCats) {
+        if (visibleCats.length === 0) {
+            renderEmptyState();
+            return;
+        }
         els.catalogContent.innerHTML = "";
         var flatItems = [];
         for (var i = 0; i < visibleCats.length; i++) {
@@ -496,9 +563,8 @@
 
     function render() {
         var visibleCats = getFilteredCategories();
-        var shownCount = countVisibleItems(visibleCats);
         renderSidebar();
-        renderToolbar(visibleCats, shownCount);
+        renderToolbar();
         if (state.viewMode === "table") {
             renderMasterTable(visibleCats);
         } else {
@@ -507,13 +573,36 @@
     }
 
     // Bind toolbar controls
+    if (els.searchInput) {
+        els.searchInput.addEventListener("input", function () {
+            state.searchQuery = els.searchInput.value || "";
+            state.searchExpanded = {};
+            render();
+        });
+    }
+
+    if (els.searchClear) {
+        els.searchClear.addEventListener("click", function () {
+            clearSearchInput();
+            render();
+            if (els.searchInput) {
+                els.searchInput.focus();
+            }
+        });
+    }
+
     els.expandAllBtn.addEventListener("click", function () {
         if (state.viewMode !== "sections") {
             return;
         }
         var visible = getFilteredCategories();
+        var hasSearch = state.searchQuery.trim().length > 0;
         for (var i = 0; i < visible.length; i++) {
-            state.expanded[visible[i].id] = true;
+            if (hasSearch) {
+                state.searchExpanded[visible[i].id] = true;
+            } else {
+                state.expanded[visible[i].id] = true;
+            }
         }
         render();
     });
@@ -522,7 +611,15 @@
         if (state.viewMode !== "sections") {
             return;
         }
-        state.expanded = {};
+        var hasSearch = state.searchQuery.trim().length > 0;
+        if (hasSearch) {
+            var visible = getFilteredCategories();
+            for (var i = 0; i < visible.length; i++) {
+                state.searchExpanded[visible[i].id] = false;
+            }
+        } else {
+            state.expanded = {};
+        }
         render();
     });
 

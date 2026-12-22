@@ -768,7 +768,7 @@ html, body, .page-wrapper {
 /* Our Core Verticals: larger icons (46px) & crisp white hover state */
 
 .services-section-two{
-	padding: 0px 0px 80px 0px;
+	padding: 90px 0px 80px 0px;
 }
 .services-section-two .row {
 	display: flex;
@@ -1151,17 +1151,118 @@ body {
 	margin-bottom: 16px;
 	box-shadow: 0 1px 4px rgba(2, 14, 40, 0.03);
 }
-.evo-toolbar-status {
+.evo-toolbar-search {
+	position: relative;
+	flex: 1 1 240px;
+	max-width: 380px;
+	display: flex;
+	align-items: center;
+}
+.evo-search-icon {
+	position: absolute;
+	left: 13px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: #94a3b8;
 	font-size: 13.5px;
-	color: #64748b;
-	line-height: 1.5;
+	pointer-events: none;
 }
-.evo-toolbar-status strong {
+.evo-search-input {
+	width: 100%;
+	height: 38px;
+	padding: 7px 34px 7px 36px;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	background: #f8fafc;
 	color: #020e28;
-	font-weight: 600;
+	font-size: 13.5px;
+	line-height: 1.4;
+	outline: none;
+	transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
-.evo-context-highlight {
-	color: #0c3c58 !important;
+.evo-search-input::placeholder {
+	color: #64748b;
+}
+.evo-search-input:focus {
+	background: #ffffff;
+	border-color: #0c3c58;
+	box-shadow: 0 0 0 3px rgba(12, 60, 88, 0.1);
+}
+.evo-search-input::-webkit-search-cancel-button {
+	-webkit-appearance: none;
+}
+.evo-search-clear {
+	position: absolute;
+	right: 8px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 24px;
+	height: 24px;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: #64748b;
+	font-size: 12px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+.evo-search-clear:hover {
+	background: #e2e8f0;
+	color: #020e28;
+}
+.evo-empty-state {
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	padding: 46px 24px;
+	text-align: center;
+	box-shadow: 0 1px 4px rgba(2, 14, 40, 0.03);
+}
+.evo-empty-icon {
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	background: #f1f5f9;
+	color: #0c3c58;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 18px;
+	margin-bottom: 14px;
+}
+.evo-empty-state h3 {
+	margin: 0 0 8px;
+	font-size: 18px;
+	font-weight: 600;
+	color: #020e28;
+}
+.evo-empty-state p {
+	margin: 0 0 18px;
+	font-size: 14px;
+	color: #64748b;
+}
+.evo-empty-reset {
+	border: 0;
+	border-radius: 6px;
+	background: #0c3c58;
+	color: #ffffff;
+	font-size: 13px;
+	font-weight: 600;
+	padding: 9px 18px;
+	cursor: pointer;
+	transition: background-color 0.15s ease;
+}
+.evo-empty-reset:hover {
+	background: #020e28;
+}
+@media only screen and (max-width: 767px) {
+	.evo-toolbar-search {
+		flex: 1 1 100%;
+		max-width: 100%;
+	}
 }
 .evo-toolbar-actions {
 	display: flex;
@@ -1507,8 +1608,14 @@ body {
 }
 .evo-table-cat-wrap {
 	display: flex;
-	align-items: flex-start;
-	gap: 8px;
+	flex-direction: column;
+	gap: 2px;
+}
+.evo-table-cat-name {
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.35;
+	color: #020e28;
 }
 .evo-table-cat-badge {
 	flex: 0 0 auto;
@@ -1634,5 +1741,120 @@ body {
 	.evo-col-cas {
 		padding-right: 14px !important;
 		width: auto;
+	}
+}
+
+/* ================================================================
+   Get a Quote Popup Modal (#schedule-box) Contrast, Spacing & Select
+   ================================================================ */
+#schedule-box .popup-container {
+	margin-top: 45px;
+	margin-bottom: 45px;
+}
+#schedule-box .modal-content {
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+	border-radius: 4px;
+	overflow: hidden;
+	padding: 0;
+}
+#schedule-box .get-quote-form {
+	position: relative;
+	background-position: center center;
+	background-size: cover;
+}
+#schedule-box .get-quote-form:before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(2, 14, 40, 0.78);
+	z-index: 1;
+}
+#schedule-box .get-quote-form .inner-box {
+	position: relative;
+	z-index: 2;
+	max-width: 960px;
+	margin: 0 auto;
+	padding: 55px 50px 50px;
+}
+#schedule-box .get-quote-form .inner-box .sec-title {
+	margin-bottom: 34px;
+}
+#schedule-box .get-quote-form .inner-box .sec-title .clearfix {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 16px 36px;
+}
+#schedule-box .get-quote-form .inner-box .sec-title .pull-left {
+	float: none !important;
+}
+#schedule-box .get-quote-form .inner-box .sec-title h2 {
+	color: #ffffff !important;
+	padding-bottom: 18px;
+}
+#schedule-box .get-quote-form .inner-box .sec-title .separator {
+	margin: 0;
+}
+#schedule-box .get-quote-form .inner-box .sec-title .text {
+	color: #dbe4ee !important;
+	font-size: 16px;
+	line-height: 1.65em;
+	margin-left: 0 !important;
+	max-width: 540px;
+	flex: 1 1 300px;
+}
+#schedule-box .quote-form .form-group {
+	margin-bottom: 20px;
+}
+#schedule-box .quote-form .form-group input[type="text"],
+#schedule-box .quote-form .form-group input[type="email"],
+#schedule-box .quote-form .form-group textarea,
+#schedule-box .quote-form .form-group .ui-selectmenu-button.ui-button {
+	color: #020e28;
+	border: 1px solid #d9e2ec;
+	border-radius: 3px;
+}
+#schedule-box .close {
+	color: #ffffff;
+	background: rgba(255, 255, 255, 0.14);
+	border-radius: 50%;
+	top: 16px;
+	right: 16px;
+	width: 38px;
+	height: 38px;
+	line-height: 38px;
+	opacity: 1;
+	z-index: 10;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+#schedule-box .close:hover {
+	background: #f4b414;
+	color: #020e28;
+}
+#schedule-box .backhome:hover {
+	color: #f4b414;
+}
+.ui-selectmenu-menu.ui-front {
+	z-index: 10050 !important;
+}
+.ui-selectmenu-menu .ui-menu.overflow {
+	max-height: 250px;
+	overflow-y: auto;
+}
+@media only screen and (max-width: 991px) {
+	#schedule-box .modal-content .get-quote-form .inner-box {
+		padding: 45px 30px 40px;
+	}
+}
+@media only screen and (max-width: 767px) {
+	#schedule-box .popup-container {
+		margin-top: 20px;
+		margin-bottom: 20px;
+	}
+	#schedule-box .modal-content .get-quote-form .inner-box {
+		padding: 36px 20px 30px;
 	}
 }

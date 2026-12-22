@@ -550,7 +550,7 @@ window.EVOLUTICS_CATALOG = {
             {
               "num": 81,
               "name": "Stearyl Amine",
-              "cas": "124-30-1"
+              "cas": "90640-32-7"
             },
             {
               "num": 82,
@@ -733,48 +733,43 @@ window.EVOLUTICS_CATALOG = {
             },
             {
               "num": 109,
-              "name": "Magnesium Nitrate Hexahydrate Lens (Fertilizer Grade)",
-              "cas": "13446-18-9"
-            },
-            {
-              "num": 110,
               "name": "Oxalic Acid",
               "cas": "144-62-7"
             },
             {
-              "num": 111,
+              "num": 110,
               "name": "Potassium Citrate",
               "cas": "6100-05-6"
             },
             {
-              "num": 112,
+              "num": 111,
               "name": "Potassium Formate",
               "cas": "590-29-4"
             },
             {
-              "num": 113,
+              "num": 112,
               "name": "Potassium Nitrate",
               "cas": "7757-79-1"
             },
             {
-              "num": 114,
+              "num": 113,
               "name": "Sodium Nitrate (Industrial Grade)",
               "cas": "7632-00-0"
             },
             {
-              "num": 115,
+              "num": 114,
               "name": "Sodium Percarbonate (SPC)",
               "cas": "15630-89-4"
             },
             {
-              "num": 116,
+              "num": 115,
               "name": "Trisodium Citrate Dihydrate",
               "cas": "6132-04-3"
             }
           ]
         }
       ],
-      "count": 30
+      "count": 29
     },
     {
       "id": "cat-06",
@@ -793,27 +788,27 @@ window.EVOLUTICS_CATALOG = {
           "title": "Fatty Acids",
           "items": [
             {
-              "num": 117,
+              "num": 116,
               "name": "Distilled Fatty Acid (C16–C18) Palmitic Acid 85% & 95%",
               "cas": "57-10-3"
             },
             {
-              "num": 118,
+              "num": 117,
               "name": "Distilled Fatty Acid (Soya)",
               "cas": "68308-53-2"
             },
             {
-              "num": 119,
+              "num": 118,
               "name": "Soya Fatty Acid",
               "cas": "68308-53-2"
             },
             {
-              "num": 120,
+              "num": 119,
               "name": "Stearic Acid",
               "cas": "57-11-4"
             },
             {
-              "num": 121,
+              "num": 120,
               "name": "Sunflower Fatty Acid",
               "cas": "67701-06-8"
             }
@@ -824,22 +819,22 @@ window.EVOLUTICS_CATALOG = {
           "title": "Fatty Alcohols & Technical Oils",
           "items": [
             {
-              "num": 122,
+              "num": 121,
               "name": "Hydrogenated Technical Oil",
               "cas": "68334-28-1"
             },
             {
-              "num": 123,
+              "num": 122,
               "name": "Iso-decyl Alcohol",
               "cas": "25339-17-7"
             },
             {
-              "num": 124,
+              "num": 123,
               "name": "Iso-tridecyl Alcohol",
               "cas": "68526-86-3"
             },
             {
-              "num": 125,
+              "num": 124,
               "name": "Oleyl Alcohol",
               "cas": "143-28-2"
             }
@@ -850,22 +845,22 @@ window.EVOLUTICS_CATALOG = {
           "title": "Metallic Soaps (Stearates)",
           "items": [
             {
-              "num": 126,
+              "num": 125,
               "name": "Aluminium Stearate",
               "cas": "637-12-7"
             },
             {
-              "num": 127,
+              "num": 126,
               "name": "Calcium Stearate",
               "cas": "1592-23-0"
             },
             {
-              "num": 128,
+              "num": 127,
               "name": "Magnesium Stearate",
               "cas": "557-04-0"
             },
             {
-              "num": 129,
+              "num": 128,
               "name": "Zinc Stearate",
               "cas": "557-05-1"
             }
@@ -891,22 +886,22 @@ window.EVOLUTICS_CATALOG = {
           "title": "Cellulose Ethers & Derivatives",
           "items": [
             {
-              "num": 130,
+              "num": 129,
               "name": "Carboxymethyl Cellulose (CMC)",
               "cas": "9004-32-4"
             },
             {
-              "num": 131,
+              "num": 130,
               "name": "Hydroxyethyl Cellulose (HEC)",
               "cas": "9004-62-0"
             },
             {
-              "num": 132,
+              "num": 131,
               "name": "Hydroxyethyl Methyl Cellulose (MHEC)",
               "cas": "9032-42-2"
             },
             {
-              "num": 133,
+              "num": 132,
               "name": "Hydroxypropyl Methyl Cellulose (HPMC)",
               "cas": "9004-65-3"
             }
@@ -917,12 +912,12 @@ window.EVOLUTICS_CATALOG = {
           "title": "PVP & Pyrrolidone Polymers",
           "items": [
             {
-              "num": 134,
+              "num": 133,
               "name": "Crosslinked Polyvinylpyrrolidone (PVPP)",
               "cas": "25249-52-1"
             },
             {
-              "num": 135,
+              "num": 134,
               "name": "Polyvinylpyrrolidone (PVP K 30)",
               "cas": "9003-39-8"
             }
@@ -947,42 +942,42 @@ window.EVOLUTICS_CATALOG = {
           "title": "Xanthate Flotation Collectors",
           "items": [
             {
-              "num": 136,
+              "num": 135,
               "name": "Potassium Amyl Xanthate (PAX)",
               "cas": "2720-73-2"
             },
             {
-              "num": 137,
+              "num": 136,
               "name": "Potassium Ethyl Xanthate (PEX)",
               "cas": "140-89-6"
             },
             {
-              "num": 138,
+              "num": 137,
               "name": "Potassium Isobutyl Xanthate (PIBX)",
               "cas": "871-58-9"
             },
             {
-              "num": 139,
+              "num": 138,
               "name": "Potassium Isopropyl Xanthate (PIPX)",
               "cas": "140-92-1"
             },
             {
-              "num": 140,
+              "num": 139,
               "name": "Sodium Amyl Xanthate (SAX)",
               "cas": "7607-99-0"
             },
             {
-              "num": 141,
+              "num": 140,
               "name": "Sodium Ethyl Xanthate (SEX)",
               "cas": "140-99-9"
             },
             {
-              "num": 142,
+              "num": 141,
               "name": "Sodium Isobutyl Xanthate (SIBX)",
               "cas": "25306-75-6"
             },
             {
-              "num": 143,
+              "num": 142,
               "name": "Sodium Isopropyl Xanthate (SIPX)",
               "cas": "140-93-2"
             }
@@ -1007,12 +1002,12 @@ window.EVOLUTICS_CATALOG = {
           "title": "Silica & Mineral Fillers",
           "items": [
             {
-              "num": 144,
+              "num": 143,
               "name": "Hydrated Silica (Silicon Dioxide)",
               "cas": "112926-00-8"
             },
             {
-              "num": 145,
+              "num": 144,
               "name": "Precipitated Silica",
               "cas": "7631-86-9"
             }
@@ -1023,17 +1018,17 @@ window.EVOLUTICS_CATALOG = {
           "title": "Titanium Dioxide Pigments",
           "items": [
             {
-              "num": 146,
+              "num": 145,
               "name": "Anatase Titanium Dioxide",
               "cas": "1317-70-0"
             },
             {
-              "num": 147,
+              "num": 146,
               "name": "Rutile Titanium Dioxide",
               "cas": "1317-80-2"
             },
             {
-              "num": 148,
+              "num": 147,
               "name": "Titanium Dioxide",
               "cas": "1317-80-2"
             }
@@ -1054,44 +1049,28 @@ window.EVOLUTICS_CATALOG = {
       ],
       "subcategories": [
         {
-          "id": "cat-10-sub-01",
-          "title": "Phosphate Fertilizers",
-          "items": [
-            {
-              "num": 149,
-              "name": "Monoammonium Phosphate (MAP) – Fertilizer Grade",
-              "cas": "7722-76-1"
-            },
-            {
-              "num": 150,
-              "name": "Monopotassium Phosphate (MKP) – Fertilizer Grade",
-              "cas": "7778-77-0"
-            }
-          ]
-        },
-        {
           "id": "cat-10-sub-02",
           "title": "Phosphorus Esters & Derivatives",
           "items": [
             {
-              "num": 151,
+              "num": 148,
               "name": "Dimethyl Phosphite (DMPi)",
               "cas": "868-85-9"
             },
             {
-              "num": 152,
+              "num": 149,
               "name": "Diphenyl Isodecyl Phosphite (DPDP)",
               "cas": "26544-23-0"
             },
             {
-              "num": 153,
+              "num": 150,
               "name": "Tributyl Phosphate (TBP)",
               "cas": "126-73-8"
             }
           ]
         }
       ],
-      "count": 5
+      "count": 3
     },
     {
       "id": "cat-11",
@@ -1109,12 +1088,12 @@ window.EVOLUTICS_CATALOG = {
           "title": "Engineering & Packaging Polymers",
           "items": [
             {
-              "num": 154,
+              "num": 151,
               "name": "Polyethylene Terephthalate (PET)",
               "cas": "25038-59-9"
             },
             {
-              "num": 155,
+              "num": 152,
               "name": "Polyethylene Terephthalate Glycol (PETG)",
               "cas": "25038-91-9"
             }
@@ -1139,7 +1118,7 @@ window.EVOLUTICS_CATALOG = {
           "title": "Personal Care & Cosmetic Actives",
           "items": [
             {
-              "num": 156,
+              "num": 153,
               "name": "Piroctone Olamine",
               "cas": "68890-66-4"
             }
@@ -1150,12 +1129,12 @@ window.EVOLUTICS_CATALOG = {
           "title": "Food Additives & Sweeteners",
           "items": [
             {
-              "num": 157,
+              "num": 154,
               "name": "Sodium Cyclamate",
               "cas": "139-05-9"
             },
             {
-              "num": 158,
+              "num": 155,
               "name": "Sodium Saccharin",
               "cas": "128-44-9"
             }
@@ -1166,12 +1145,12 @@ window.EVOLUTICS_CATALOG = {
           "title": "Process Additives & Aromatic Aldehydes",
           "items": [
             {
-              "num": 159,
+              "num": 156,
               "name": "Defoamer",
               "cas": "68554-65-4"
             },
             {
-              "num": 160,
+              "num": 157,
               "name": "2,6-Difluoro-3-Methyl-Benzaldehyde",
               "cas": "2455-24-5"
             }
