@@ -201,12 +201,20 @@
 
         var copyBtn = el("button", "evo-cas-copy");
         copyBtn.type = "button";
-        copyBtn.setAttribute("aria-label", "Copy CAS No. " + casText);
-        copyBtn.setAttribute("title", "Copy CAS No.");
+        copyBtn.setAttribute("aria-label", "Copy CAS No. " + casText + " and go to Request a Quote");
+        copyBtn.setAttribute("title", "Copy CAS No. & Request a Quote");
         copyBtn.appendChild(el("span", "fa fa-clone"));
         copyBtn.addEventListener("click", function (e) {
             e.stopPropagation();
-            copyText(casText, copyBtn);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                try {
+                    navigator.clipboard.writeText(casText).catch(function () {});
+                } catch (err) {
+                    /* ignore */
+                }
+            }
+            fallbackCopy(casText, function () {});
+            window.location.href = "request-quote.html";
         });
         pill.appendChild(copyBtn);
         td.appendChild(pill);
@@ -384,7 +392,7 @@
 
         var thead = document.createElement("thead");
         var headTr = document.createElement("tr");
-        var thNum = el("th", "evo-col-num", "#");
+        var thNum = el("th", "evo-col-num", "");
         thNum.setAttribute("scope", "col");
         headTr.appendChild(thNum);
 
@@ -410,8 +418,7 @@
             var item = items[i];
             var tr = document.createElement("tr");
 
-            var tdNum = el("td", "evo-col-num notranslate", padNum(i + 1, 3));
-            tdNum.setAttribute("translate", "no");
+            var tdNum = el("td", "evo-col-num", "");
             tr.appendChild(tdNum);
 
             var tdName = el("td", "evo-col-name");

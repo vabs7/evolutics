@@ -29,6 +29,24 @@ html, body, .page-wrapper {
 	font-size: 15px;
 }
 
+.header-style-two .header-top .top-left .links {
+	display: flex;
+	align-items: center;
+}
+
+.header-style-two .header-top .top-left .links li.header-flag-item {
+	display: flex;
+	align-items: center;
+	line-height: 1;
+}
+
+.header-style-two .header-top .top-left .links li .header-flag-icon {
+	height: 16px;
+	width: auto;
+	display: block;
+	border-radius: 2px;
+}
+
 /* Single-row desktop header (~15% tighter than original theme padding, never compressed) */
 @media only screen and (min-width: 992px) {
 	.header-style-two .main-box .outer-container {
@@ -289,7 +307,10 @@ html, body, .page-wrapper {
 	}
 	.header-style-two .header-top .top-left .links {
 		float: none;
-		display: inline-block;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-wrap: nowrap;
 	}
 	.header-style-two .header-top .top-left .links li {
 		float: none;
@@ -297,6 +318,10 @@ html, body, .page-wrapper {
 		margin: 2px 8px;
 		padding-right: 0;
 		font-size: 13px;
+	}
+	.header-style-two .header-top .top-left .links li.header-flag-item {
+		display: inline-flex;
+		align-items: center;
 	}
 	.header-style-two .header-top .top-left .links li a {
 		font-size: 13px;
@@ -836,9 +861,15 @@ html, body, .page-wrapper {
 	flex-wrap: wrap;
 	gap: 18px 40px;
 }
+.contact-section .sec-title .clearfix:before,
+.contact-section .sec-title .clearfix:after {
+	display: none !important;
+	content: none !important;
+}
 .contact-section .sec-title .pull-left {
 	float: none !important;
-	flex: 0 0 auto;
+	flex: 0 1 auto;
+	max-width: 100%;
 }
 .contact-section .sec-title .text {
 	margin-left: 0 !important;
@@ -1787,6 +1818,11 @@ body {
 	align-items: center;
 	flex-wrap: wrap;
 	gap: 16px 36px;
+}
+#schedule-box .get-quote-form .inner-box .sec-title .clearfix:before,
+#schedule-box .get-quote-form .inner-box .sec-title .clearfix:after {
+	display: none !important;
+	content: none !important;
 }
 #schedule-box .get-quote-form .inner-box .sec-title .pull-left {
 	float: none !important;
