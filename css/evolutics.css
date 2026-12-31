@@ -434,7 +434,7 @@ html, body, .page-wrapper {
 
 /* Hero Slider readability, clean arrows, and instant photo fallback */
 .main-slider {
-	background: linear-gradient(90deg, rgba(2, 14, 40, 0.85), rgba(12, 60, 88, 0.58)), url(../images/main-slider/slide-1.jpg) center center / cover no-repeat;
+	background: linear-gradient(90deg, #020e28, #0c3c58);
 	min-height: 460px;
 }
 

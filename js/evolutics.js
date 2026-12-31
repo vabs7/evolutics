@@ -149,5 +149,57 @@
 				}
 			}
 		}
+
+		// Populate product dropdowns (Request a Quote page + Get a Quote popup) & prefill from URL
+		var catalog = window.EVOLUTICS_CATALOG;
+		if (catalog && catalog.categories) {
+			$('select[name="product"]').each(function() {
+				var sel = this;
+				var $sel = $(sel);
+				if (sel.options.length <= 1) {
+					for (var i = 0; i < catalog.categories.length; i++) {
+						var cat = catalog.categories[i];
+						var group = document.createElement("optgroup");
+						group.label = cat.title;
+						for (var s = 0; s < cat.subcategories.length; s++) {
+							var items = cat.subcategories[s].items;
+							for (var k = 0; k < items.length; k++) {
+								var opt = document.createElement("option");
+								opt.value = items[k].name;
+								opt.textContent = items[k].name;
+								group.appendChild(opt);
+							}
+						}
+						sel.appendChild(group);
+					}
+					if ($.fn.selectmenu && $sel.selectmenu("instance")) {
+						$sel.selectmenu("refresh");
+					}
+				}
+			});
+		}
+
+		if (window.URLSearchParams) {
+			var params = new URLSearchParams(window.location.search);
+			var prefillProduct = params.get("product");
+			if (prefillProduct) {
+				var $rqSel = $("#quoteProductSelect");
+				if ($rqSel.length) {
+					var matched = false;
+					$rqSel.find("option").each(function() {
+						if ($(this).val() === prefillProduct) {
+							matched = true;
+							return false;
+						}
+					});
+					if (matched) {
+						$rqSel.val(prefillProduct);
+						if ($.fn.selectmenu && $rqSel.selectmenu("instance")) {
+							$rqSel.selectmenu("refresh");
+						}
+					}
+				}
+			}
+		}
 	});
 })(window.jQuery);

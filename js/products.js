@@ -186,7 +186,7 @@
         document.body.removeChild(ta);
     }
 
-    function buildCasCell(casText) {
+    function buildCasCell(casText, productName) {
         var td = el("td", "evo-col-cas");
         var isRequestOnly = !casText || casText.toLowerCase().indexOf("available") !== -1;
 
@@ -214,7 +214,11 @@
                 }
             }
             fallbackCopy(casText, function () {});
-            window.location.href = "request-quote.html";
+            var targetUrl = "request-quote.html";
+            if (productName) {
+                targetUrl += "?product=" + encodeURIComponent(productName);
+            }
+            window.location.href = targetUrl;
         });
         pill.appendChild(copyBtn);
         td.appendChild(pill);
@@ -434,7 +438,7 @@
                 tr.appendChild(tdCat);
             }
 
-            tr.appendChild(buildCasCell(item.cas));
+            tr.appendChild(buildCasCell(item.cas, item.name));
             tbody.appendChild(tr);
         }
 
