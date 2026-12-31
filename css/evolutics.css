@@ -854,6 +854,47 @@ html, body, .page-wrapper {
 	border-top: 3px solid #f4b414;
 }
 
+/* Request a Quote page dropdown alignment & light bottom border matching text inputs */
+.contact-form .form-group .ui-selectmenu-button.ui-button {
+	display: block;
+	float: none;
+	width: 100%;
+	height: 50px;
+	line-height: 28px;
+	padding: 10px 24px 10px 0px;
+	margin: 0;
+	color: #848484;
+	font-size: 16px;
+	font-family: 'Rubik', sans-serif;
+	background: transparent;
+	border: 0;
+	border-bottom: 1px solid #f2f2f2;
+	border-radius: 0;
+	box-sizing: border-box;
+	transition: all 300ms ease;
+}
+.contact-form .form-group .ui-selectmenu-button.ui-button .ui-selectmenu-text {
+	margin: 0;
+	line-height: 28px;
+}
+.contact-form .form-group .ui-selectmenu-button.ui-button .ui-icon {
+	position: absolute;
+	right: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 16px;
+	height: 23px;
+}
+.contact-form .form-group .ui-selectmenu-button.ui-button .ui-icon:before {
+	top: 0 !important;
+	right: 0;
+}
+.contact-form .form-group .ui-selectmenu-button.ui-button:focus,
+.contact-form .form-group .ui-selectmenu-button.ui-button.ui-selectmenu-button-open {
+	outline: none;
+	border-bottom-color: #f4b414;
+}
+
 /* Contact & Request-Quote .sec-title .text alignment */
 .contact-section .sec-title .clearfix {
 	display: flex;
